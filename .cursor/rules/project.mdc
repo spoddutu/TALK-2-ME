@@ -1,0 +1,19 @@
+---
+description: Core engineering rules and invariants for Talk 2 Me (Cursor-only Expo React Native build)
+globs: ["**/*.ts", "**/*.tsx", "**/*.json"]
+alwaysApply: true
+---
+
+# Talk 2 Me — Cursor Engineering Rules
+
+- **Stack**: React Native (Expo, TypeScript strict mode, Expo Router), `expo-sqlite` with FTS5, `zod`, `expo-secure-store`, `expo-local-authentication`, `expo-calendar`, `expo-speech`, `expo-image-picker`, `expo-location`, `expo-notifications`.
+- **Single-Tool Workflow**: This project is developed exclusively in Cursor. Keep edits scoped to the active phase in `docs/PHASES.md`.
+- **No Hardcoded Secrets**: Never hardcode API keys or tokens in source files or `EXPO_PUBLIC_*` production bundles. Store user API keys and OAuth tokens exclusively in `expo-secure-store`.
+- **Hybrid AI Layer**: Always route AI calls through `src/ai/client.ts` behind `AI_CONFIG.allowedModes` (`byok`, `subscription`, or both). Preserve graceful offline/local fallback when no AI provider is configured.
+- **Data & Safety Invariants**:
+  - Enable `PRAGMA foreign_keys = ON;` and `PRAGMA journal_mode = WAL;` on SQLite init.
+  - Use soft-delete (`status = 'deleted'`, `deleted_at`) with a 5-second undo window for `routines`.
+  - Require verbal/explicit confirmation before destructive actions (deleting routines, marking bills paid).
+  - Keep FTS5 (`receipt_search_fts`) synchronized whenever `receipts` or `receipt_items` change.
+  - Never send the entire database to LLMs; filter locally and use function calling / free-busy summaries.
+- **Verification**: Run `npx tsc --noEmit` after changes and summarize modified files before moving on.
