@@ -219,6 +219,19 @@ export async function resolveActiveAiMode(): Promise<AiMode | null> {
   return stored;
 }
 
+export type ActiveAIClient = {
+  completeChat: typeof completeChat;
+  resolveActiveAiMode: typeof resolveActiveAiMode;
+};
+
+/** Phase 1+ screens use this instead of importing provider details directly. */
+export function getActiveAIClient(): ActiveAIClient {
+  return {
+    completeChat,
+    resolveActiveAiMode,
+  };
+}
+
 /**
  * Routes chat completions through the configured provider, with offline/local fallback.
  */

@@ -13,23 +13,21 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
         headerShown: useClientOnlyValue(false, true),
       }}>
       <Tabs.Screen
-        name="index"
+        name="briefing"
         options={{
-          title: 'Tab One',
+          title: 'Briefing',
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
+                ios: 'sun.horizon',
+                android: 'wb_sunny',
+                web: 'wb_sunny',
               }}
               tintColor={color}
-              size={28}
+              size={26}
             />
           ),
           headerRight: () => (
@@ -39,7 +37,11 @@ export default function TabLayout() {
                 accessibilityLabel="Open Settings">
                 {({ pressed }) => (
                   <SymbolView
-                    name={{ ios: 'gearshape', android: 'settings', web: 'settings' }}
+                    name={{
+                      ios: 'gearshape',
+                      android: 'settings',
+                      web: 'settings',
+                    }}
                     size={25}
                     tintColor={Colors[colorScheme].text}
                     style={{ opacity: pressed ? 0.5 : 1 }}
@@ -51,22 +53,24 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="routines"
         options={{
-          title: 'Tab Two',
+          title: 'Routines',
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
+                ios: 'list.bullet.rectangle',
+                android: 'list',
+                web: 'list',
               }}
               tintColor={color}
-              size={28}
+              size={26}
             />
           ),
         }}
       />
+      <Tabs.Screen name="index" options={{ href: null }} />
+      <Tabs.Screen name="two" options={{ href: null }} />
     </Tabs>
   );
 }

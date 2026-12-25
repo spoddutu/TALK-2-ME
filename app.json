@@ -54,7 +54,15 @@
         {
           "faceIDPermission": "Unlock Talk 2 Me with Face ID."
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker",
+      [
+        "expo-notifications",
+        {
+          "sounds": []
+        }
+      ],
+      "expo-calendar"
     ],
     "experiments": {
       "typedRoutes": true
