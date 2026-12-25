@@ -33,11 +33,13 @@ export default function TabLayout() {
             />
           ),
           headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
+            <Link href="/settings" asChild>
+              <Pressable
+                style={{ marginRight: 15 }}
+                accessibilityLabel="Open Settings">
                 {({ pressed }) => (
                   <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
+                    name={{ ios: 'gearshape', android: 'settings', web: 'settings' }}
                     size={25}
                     tintColor={Colors[colorScheme].text}
                     style={{ opacity: pressed ? 0.5 : 1 }}
